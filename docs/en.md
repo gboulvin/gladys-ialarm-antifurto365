@@ -1,6 +1,6 @@
 # iAlarm (Antifurto365)
 
-Alarmes iAlarm
+Arm, disarm and monitor your iAlarm / Antifurto365 alarm panel from Gladys, over your local network.
 
 ## Installation
 
@@ -10,11 +10,31 @@ Alarmes iAlarm
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab and fill in:
+
+- **Panel IP address**: the local address of the panel (give it a fixed IP in your router);
+- **Panel port**: 18034 unless you changed it;
+- **Refresh interval**: how often the panel is read (30 s by default, 10 s minimum).
+
+Use **Test the connection** to check the address. The panel is reached directly on your network (no account, no cloud). Do not keep the iAlarm mobile app open at the same time: the panel accepts few simultaneous connections.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Open the **Discovery** tab and add the panel (it is identified by its MAC address). It exposes three features:
+
+- **Armed** (switch): on arms the panel (away), off disarms it;
+- **Mode**: disarmed, armed (away) or armed (home);
+- **Alarm triggered**: on while an armed panel has a zone in alarm.
+
+The state is read from the panel at every refresh interval and after each command.
+
+## Scenes and dashboards
+
+**Triggers**: _Alarm status changed_ (filter on the new status), _Alarm triggered_ and _Panel unreachable_ (after three failed reads).
+
+**Actions**: arm (away), arm (home), disarm, cancel the alarm, read the status. Each returns the resulting `status`.
+
+**Widget**: _Alarm_ shows the status (green disarmed, blue armed, red alarm) with buttons to arm, disarm and cancel the alarm.
 
 ## Help
 

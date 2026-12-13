@@ -3,177 +3,460 @@
   "type": "device",
   "name": "iAlarm (Antifurto365)",
   "description": {
-    "en": "Alarmes iAlarm",
-    "fr": "Intégration iAlarm (Antifurto365) pour Gladys Assistant.",
-    "de": "iAlarm (Antifurto365)-Integration für Gladys Assistant.",
-    "es": "Integración de iAlarm (Antifurto365) para Gladys Assistant."
+    "en": "Arm, disarm and monitor iAlarm / Antifurto365 alarm panels locally",
+    "fr": "Armez, désarmez et surveillez une centrale d'alarme iAlarm en local",
+    "de": "iAlarm / Antifurto365 Alarmzentrale lokal scharf schalten und überwachen",
+    "es": "Arme, desarme y supervisa una central de alarma iAlarm en local"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-ialarm-antifurto365:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-ialarm-antifurto365/main/cover.png",
   "categories": ["security"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Enter the local IP address of your iAlarm panel. Everything stays on your network: no account, no cloud. Give the panel a fixed IP address in your router.",
+        "fr": "Saisissez l'adresse IP locale de votre centrale iAlarm. Tout reste sur votre réseau : ni compte, ni cloud. Donnez une adresse IP fixe à la centrale dans votre routeur.",
+        "de": "Geben Sie die lokale IP-Adresse Ihrer iAlarm-Zentrale ein. Alles bleibt im Heimnetz: kein Konto, keine Cloud. Vergeben Sie der Zentrale im Router eine feste IP-Adresse.",
+        "es": "Introduzca la dirección IP local de su central iAlarm. Todo queda en su red: sin cuenta ni nube. Asigne una IP fija a la central en su router."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.home-assistant.io/integrations/ialarm/",
+          "label": {
+            "en": "Home Assistant iAlarm documentation",
+            "fr": "Documentation iAlarm de Home Assistant",
+            "de": "iAlarm-Dokumentation von Home Assistant",
+            "es": "Documentación iAlarm de Home Assistant"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "host",
+      "type": "string",
+      "label": {
+        "en": "Panel IP address",
+        "fr": "Adresse IP de la centrale",
+        "de": "IP-Adresse der Zentrale",
+        "es": "Dirección IP de la central"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "Local IP address or host name of the alarm panel.",
+        "fr": "Adresse IP locale ou nom d'hôte de la centrale d'alarme.",
+        "de": "Lokale IP-Adresse oder Hostname der Alarmzentrale.",
+        "es": "Dirección IP local o nombre de host de la central de alarma."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "placeholder": {
+        "en": "e.g. 192.168.1.50",
+        "fr": "ex. 192.168.1.50",
+        "de": "z. B. 192.168.1.50",
+        "es": "p. ej. 192.168.1.50"
+      },
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
+      "key": "port",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Panel port",
+        "fr": "Port de la centrale",
+        "de": "Port der Zentrale",
+        "es": "Puerto de la central"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "TCP port of the panel (18034 unless you changed it).",
+        "fr": "Port TCP de la centrale (18034 sauf modification).",
+        "de": "TCP-Port der Zentrale (18034, sofern nicht geändert).",
+        "es": "Puerto TCP de la central (18034 salvo cambio)."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
+      "default": 18034,
+      "min": 1,
+      "max": 65535
+    },
+    {
+      "key": "poll_interval",
+      "type": "number",
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
+      "description": {
+        "en": "How often the panel state is read, in seconds (10 minimum). Scene triggers fire at this pace.",
+        "fr": "Fréquence de lecture de l'état de la centrale, en secondes (10 minimum). Les déclencheurs de scène suivent ce rythme.",
+        "de": "Wie oft der Zustand der Zentrale gelesen wird, in Sekunden (mindestens 10). Szenen-Auslöser folgen diesem Takt.",
+        "es": "Frecuencia de lectura del estado de la central, en segundos (mínimo 10). Los disparadores de escena siguen este ritmo."
+      },
+      "required": false,
+      "default": 30,
+      "min": 10,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 15
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "alarm_status_changed",
+      "label": {
+        "en": "Alarm status changed",
+        "fr": "État de l'alarme modifié",
+        "de": "Alarmstatus geändert",
+        "es": "Estado de la alarma cambiado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The panel was armed, disarmed or triggered.",
+        "fr": "La centrale a été armée, désarmée ou déclenchée.",
+        "de": "Die Zentrale wurde scharf, unscharf geschaltet oder ausgelöst.",
+        "es": "La central fue armada, desarmada o activada."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Alarm panel",
+            "fr": "Centrale d'alarme",
+            "de": "Alarmzentrale",
+            "es": "Central de alarma"
+          }
         },
         {
-          "key": "target",
+          "key": "status",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "New status",
+            "fr": "Nouvel état",
+            "de": "Neuer Status",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "disarmed",
+              "label": {
+                "en": "Disarmed",
+                "fr": "Désarmée",
+                "de": "Unscharf",
+                "es": "Desarmada"
+              }
+            },
+            {
+              "value": "armed_away",
+              "label": {
+                "en": "Armed (away)",
+                "fr": "Armée (absent)",
+                "de": "Scharf (abwesend)",
+                "es": "Armada (ausente)"
+              }
+            },
+            {
+              "value": "armed_home",
+              "label": {
+                "en": "Armed (home)",
+                "fr": "Armée (présent)",
+                "de": "Scharf (anwesend)",
+                "es": "Armada (en casa)"
+              }
+            },
+            {
+              "value": "triggered",
+              "label": {
+                "en": "Triggered",
+                "fr": "Déclenchée",
+                "de": "Ausgelöst",
+                "es": "Activada"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "status",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New status",
+            "fr": "Nouvel état",
+            "de": "Neuer Status",
+            "es": "Nuevo estado"
+          }
+        },
+        {
+          "key": "previous_status",
+          "type": "string",
+          "label": {
+            "en": "Previous status",
+            "fr": "État précédent",
+            "de": "Vorheriger Status",
+            "es": "Estado anterior"
+          }
+        }
+      ]
+    },
+    {
+      "key": "alarm_triggered",
+      "label": {
+        "en": "Alarm triggered",
+        "fr": "Alarme déclenchée",
+        "de": "Alarm ausgelöst",
+        "es": "Alarma activada"
+      },
+      "description": {
+        "en": "An armed panel detected an intrusion and the alarm rings.",
+        "fr": "Une centrale armée a détecté une intrusion : l'alarme sonne.",
+        "de": "Eine scharfe Zentrale hat einen Einbruch erkannt: der Alarm ertönt.",
+        "es": "Una central armada detectó una intrusión: la alarma suena."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Alarm panel",
+            "fr": "Centrale d'alarme",
+            "de": "Alarmzentrale",
+            "es": "Central de alarma"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "status",
+          "type": "string",
+          "label": {
+            "en": "Status",
+            "fr": "État",
+            "de": "Status",
+            "es": "Estado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "panel_unreachable",
+      "label": {
+        "en": "Panel unreachable",
+        "fr": "Centrale injoignable",
+        "de": "Zentrale nicht erreichbar",
+        "es": "Central inaccesible"
+      },
+      "description": {
+        "en": "The panel no longer answers on the network.",
+        "fr": "La centrale ne répond plus sur le réseau.",
+        "de": "Die Zentrale antwortet im Netzwerk nicht mehr.",
+        "es": "La central ya no responde en la red."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Alarm panel",
+            "fr": "Centrale d'alarme",
+            "de": "Alarmzentrale",
+            "es": "Central de alarma"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "reason",
+          "type": "string",
+          "label": {
+            "en": "Reason",
+            "fr": "Raison",
+            "de": "Grund",
+            "es": "Motivo"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "arm_away",
+      "label": {
+        "en": "Arm the alarm (away)",
+        "fr": "Armer l'alarme (absent)",
+        "de": "Alarm scharf schalten (abwesend)",
+        "es": "Armar la alarma (ausente)"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Arms the panel in full (away) mode.",
+        "fr": "Arme la centrale en mode complet (absent).",
+        "de": "Schaltet die Zentrale vollständig scharf (abwesend).",
+        "es": "Arma la central en modo completo (ausente)."
+      },
+      "timeout_seconds": 20,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "status",
+          "type": "string",
+          "label": {
+            "en": "Resulting status",
+            "fr": "État obtenu",
+            "de": "Resultierender Status",
+            "es": "Estado resultante"
+          }
+        }
+      ]
+    },
+    {
+      "key": "arm_home",
+      "label": {
+        "en": "Arm the alarm (home)",
+        "fr": "Armer l'alarme (présent)",
+        "de": "Alarm scharf schalten (anwesend)",
+        "es": "Armar la alarma (en casa)"
+      },
+      "description": {
+        "en": "Arms the panel in partial (stay) mode.",
+        "fr": "Arme la centrale en mode partiel (présent).",
+        "de": "Schaltet die Zentrale teilweise scharf (anwesend).",
+        "es": "Arma la central en modo parcial (en casa)."
+      },
+      "timeout_seconds": 20,
+      "outputs": [
+        {
+          "key": "status",
+          "type": "string",
+          "label": {
+            "en": "Resulting status",
+            "fr": "État obtenu",
+            "de": "Resultierender Status",
+            "es": "Estado resultante"
+          }
+        }
+      ]
+    },
+    {
+      "key": "disarm",
+      "label": {
+        "en": "Disarm the alarm",
+        "fr": "Désarmer l'alarme",
+        "de": "Alarm unscharf schalten",
+        "es": "Desarmar la alarma"
+      },
+      "description": {
+        "en": "Disarms the panel.",
+        "fr": "Désarme la centrale.",
+        "de": "Schaltet die Zentrale unscharf.",
+        "es": "Desarma la central."
+      },
+      "timeout_seconds": 20,
+      "outputs": [
+        {
+          "key": "status",
+          "type": "string",
+          "label": {
+            "en": "Resulting status",
+            "fr": "État obtenu",
+            "de": "Resultierender Status",
+            "es": "Estado resultante"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cancel_alarm",
+      "label": {
+        "en": "Cancel the alarm",
+        "fr": "Annuler l'alarme",
+        "de": "Alarm abbrechen",
+        "es": "Cancelar la alarma"
+      },
+      "description": {
+        "en": "Silences a triggered alarm.",
+        "fr": "Arrête une alarme déclenchée.",
+        "de": "Beendet einen ausgelösten Alarm.",
+        "es": "Detiene una alarma activada."
+      },
+      "timeout_seconds": 20,
+      "outputs": [
+        {
+          "key": "status",
+          "type": "string",
+          "label": {
+            "en": "Resulting status",
+            "fr": "État obtenu",
+            "de": "Resultierender Status",
+            "es": "Estado resultante"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_status",
+      "label": {
+        "en": "Read the alarm status",
+        "fr": "Lire l'état de l'alarme",
+        "de": "Alarmstatus lesen",
+        "es": "Leer el estado de la alarma"
+      },
+      "description": {
+        "en": "Reads the panel now and returns its status.",
+        "fr": "Lit la centrale maintenant et renvoie son état.",
+        "de": "Liest die Zentrale jetzt und liefert den Status.",
+        "es": "Lee la central ahora y devuelve su estado."
+      },
+      "timeout_seconds": 20,
+      "outputs": [
+        {
+          "key": "status",
+          "type": "string",
+          "label": {
+            "en": "Resulting status",
+            "fr": "État obtenu",
+            "de": "Resultierender Status",
+            "es": "Estado resultante"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "alarm_status",
+      "label": {
+        "en": "Alarm",
+        "fr": "Alarme",
+        "de": "Alarm",
+        "es": "Alarma"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Alarm status with arm and disarm buttons.",
+        "fr": "État de l'alarme avec boutons armer et désarmer.",
+        "de": "Alarmstatus mit Schaltflächen zum Scharf-/Unscharfschalten.",
+        "es": "Estado de la alarma con botones de armar y desarmar."
+      },
+      "icon": "shield",
+      "action_timeout_seconds": 20
     }
   ]
 }
