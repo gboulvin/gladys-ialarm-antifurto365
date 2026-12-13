@@ -12,6 +12,19 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the iAlarm (Antifurto365) integration, created from the Gladys JavaScript template.
+- Local iAlarm / Antifurto365 control panel support (TCP, port 18034, no account, no cloud): one alarm panel device identified by its MAC address, with `Armed` (switch), `Mode` (disarmed / armed away / armed home) and `Alarm triggered` features.
+- Scene triggers: alarm status changed, alarm triggered, panel unreachable.
+- Scene actions: arm (away), arm (home), disarm, cancel the alarm, read the status.
+- Dashboard widget showing the alarm status with arm, disarm and cancel buttons.
+- "Test the connection" action in the Configuration screen.
+- Documentation and manifest texts in English, French, German and Spanish; new cover image.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is at its latest version (0.16.1).
+
+### Removed
+
+- The demonstration devices, weather provider and example triggers, actions and widget of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-ialarm-antifurto365/commits/main
