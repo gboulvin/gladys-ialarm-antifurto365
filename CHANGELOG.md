@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-13
+
 ### Added
 
 - Local iAlarm / Antifurto365 control panel support (TCP, port 18034, no account, no cloud): one alarm panel device identified by its MAC address, with `Armed` (switch), `Mode` (disarmed / armed away / armed home) and `Alarm triggered` features.
@@ -27,4 +29,5 @@ the notes of the version's GitHub Release.
 
 - The demonstration devices, weather provider and example triggers, actions and widget of the template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-ialarm-antifurto365/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-ialarm-antifurto365/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-ialarm-antifurto365/releases/tag/v1.1.0
